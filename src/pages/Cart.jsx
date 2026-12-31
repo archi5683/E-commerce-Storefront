@@ -97,9 +97,9 @@ function Cart() {
             <span>${cartTotal.toFixed(2)}</span>
           </div>
 
-          <button className="checkout-button">
-            Proceed to Checkout
-          </button>
+          <Link to="/checkout" className="checkout-button">
+  Proceed to Checkout
+</Link>
 
           <Link to="/products" className="continue-shopping-link">
             Continue Shopping
