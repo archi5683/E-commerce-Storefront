@@ -1,19 +1,29 @@
-import { Link } from "react-router-dom";
+
+import { Link, NavLink } from "react-router-dom";
+import "./Navbar.css";
 
 function Navbar() {
   return (
-    <nav className="navbar">
+    <header className="navbar">
+      <div className="navbar-container container">
 
-      <div className="logo">
-        <Link to="/">ShopSphere</Link>
+        <Link to="/" className="logo">
+          Shop<span>Sphere</span>.
+        </Link>
+
+        <nav className="nav-links">
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+
+          <NavLink to="/cart" className="cart-link">
+            <span>Cart</span>
+            <span className="cart-count">0</span>
+          </NavLink>
+        </nav>
+
       </div>
-
-      <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/cart">Cart (0)</Link>
-      </div>
-
-    </nav>
+    </header>
   );
 }
 
