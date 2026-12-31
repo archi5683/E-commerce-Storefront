@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -6,19 +5,19 @@ import "./Home.css";
 const categories = [
   {
     name: "Electronics",
-    apiCategory: "electronics",
+    apiCategory: "smartphones",
   },
   {
     name: "Jewellery",
-    apiCategory: "jewelery",
+    apiCategory: "womens-jewellery",
   },
   {
     name: "Men's Clothing",
-    apiCategory: "men's clothing",
+    apiCategory: "mens-shirts",
   },
   {
     name: "Women's Clothing",
-    apiCategory: "women's clothing",
+    apiCategory: "womens-dresses",
   },
 ];
 
@@ -26,9 +25,14 @@ function Home() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
-      .then((response) => response.json())
-      .then((data) => setProducts(data))
+    fetch("https://dummyjson.com/products?limit=0")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to load products");
+        }
+        return response.json();
+      })
+      .then((data) => setProducts(data.products))
       .catch((error) => console.log("Error loading categories:", error));
   }, []);
 
@@ -88,7 +92,7 @@ function Home() {
                 <div className="category-image">
                   {product && (
                     <img
-                      src={product.image}
+                      src={product.thumbnail}
                       alt={category.name}
                     />
                   )}
