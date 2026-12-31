@@ -2,24 +2,20 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #292C28;
-  background-color: #F7F6F0;
+  font-family: Arial, sans-serif;
+  color: #293C3B;
+  background-color: #E7F2EF;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-
-  --primary: #244B3B;
-  --primary-dark: #19382C;
-  --sage: #718477;
-  --background: #F7F6F0;
+  --primary: #277C78;
+  --primary-dark: #1D625F;
+  --sage: #78A6A0;
+  --background: #E7F2EF;
   --surface: #FFFFFF;
-  --beige: #E9E8DF;
-  --text: #292C28;
-  --muted: #777B73;
-  --border: #E5E5DC;
+  --beige: #EF806C;
+  --text: #293C3B;
+  --muted: #667C78;
+  --border: #D3E2DD;
 }
-
 * {
   margin: 0;
   padding: 0;

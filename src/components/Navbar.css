@@ -16,11 +16,10 @@
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
+  font-family: Arial, sans-serif;
+  font-size: 27px;
   font-weight: 700;
   color: var(--primary);
-  letter-spacing: -1px;
 }
 
 .logo span {
