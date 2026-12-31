@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./Products.css";
@@ -12,17 +11,18 @@ function Products() {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("default");
   const [error, setError] = useState("");
-  const { addToCart } = useCart();
   const [addedProductId, setAddedProductId] = useState(null);
+
+  const { addToCart } = useCart();
 
   useEffect(() => {
     setLoading(true);
     setError("");
 
-    let apiUrl = "https://fakestoreapi.com/products";
+    let apiUrl = "https://dummyjson.com/products?limit=0";
 
     if (categoryName) {
-      apiUrl = `https://fakestoreapi.com/products/category/${encodeURIComponent(categoryName)}`;
+      apiUrl = `https://dummyjson.com/products/category/${encodeURIComponent(categoryName)}`;
     }
 
     fetch(apiUrl)
@@ -33,7 +33,7 @@ function Products() {
         return response.json();
       })
       .then((data) => {
-        setProducts(data);
+        setProducts(data.products);
         setLoading(false);
       })
       .catch(() => {
@@ -43,8 +43,35 @@ function Products() {
   }, [categoryName]);
 
   const pageTitle = categoryName
-    ? categoryName.replace(/\b\w/g, (letter) => letter.toUpperCase())
+    ? categoryName
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (letter) => letter.toUpperCase())
     : "All Products";
+
+  const filteredProducts = products
+    .filter((product) =>
+      product.title.toLowerCase().includes(search.toLowerCase())
+    )
+    .sort((a, b) => {
+      if (sortOrder === "low-high") {
+        return a.price - b.price;
+      }
+
+      if (sortOrder === "high-low") {
+        return b.price - a.price;
+      }
+
+      return 0;
+    });
+
+  function handleAddToCart(product) {
+    addToCart(product);
+    setAddedProductId(product.id);
+
+    setTimeout(() => {
+      setAddedProductId(null);
+    }, 1500);
+  }
 
   if (loading) {
     return <div className="products-message">Loading products...</div>;
@@ -53,21 +80,7 @@ function Products() {
   if (error) {
     return <div className="products-message">{error}</div>;
   }
-  const filteredProducts = products
-  .filter((product) =>
-    product.title.toLowerCase().includes(search.toLowerCase())
-  )
-  .sort((a, b) => {
-    if (sortOrder === "low-high") {
-      return a.price - b.price;
-    }
 
-    if (sortOrder === "high-low") {
-      return b.price - a.price;
-    }
-
-    return 0;
-  });
   return (
     <main className="products-page container">
 
@@ -78,82 +91,86 @@ function Products() {
       </div>
 
       <div className="products-toolbar">
-  <input
-    type="text"
-    placeholder="Search products..."
-    value={search}
-    onChange={(event) => setSearch(event.target.value)}
-  />
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
 
-  <select
-    value={sortOrder}
-    onChange={(event) => setSortOrder(event.target.value)}
-  >
-    <option value="default">Default sorting</option>
-    <option value="low-high">Price: Low to High</option>
-    <option value="high-low">Price: High to Low</option>
-  </select>
-</div>
+        <select
+          value={sortOrder}
+          onChange={(event) => setSortOrder(event.target.value)}
+        >
+          <option value="default">Default sorting</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
 
-<div className="products-count">
-  Showing {filteredProducts.length} of {products.length} products
-</div>
+      <div className="products-count">
+        Showing {filteredProducts.length} of {products.length} products
+      </div>
 
-      <div className="products-grid">
-        {filteredProducts.map((product) => (
-          <div className="product-card" key={product.id}>
-
-            <Link to={`/product/${product.id}`}>
-              <div className="product-image">
-                <img src={product.image} alt={product.title} />
-              </div>
-            </Link>
-
-            <div className="product-info">
-              <p className="product-category">{product.category}</p>
+      {filteredProducts.length === 0 ? (
+        <div className="products-message">
+          No products found. Try another search.
+        </div>
+      ) : (
+        <div className="products-grid">
+          {filteredProducts.map((product) => (
+            <div className="product-card" key={product.id}>
 
               <Link to={`/product/${product.id}`}>
-                <h3>{product.title}</h3>
+                <div className="product-image">
+                  <img src={product.thumbnail} alt={product.title} />
+                </div>
               </Link>
 
-              <div className="product-bottom">
-                <span className="product-price">
-                  ${product.price.toFixed(2)}
-                </span>
+              <div className="product-info">
+                <p className="product-category">
+                  {product.category.replace(/-/g, " ")}
+                </p>
 
-                <span className="product-rating">
-                  ★ {product.rating.rate}
-                </span>
+                <Link to={`/product/${product.id}`}>
+                  <h3>{product.title}</h3>
+                </Link>
+
+                <div className="product-bottom">
+                  <span className="product-price">
+                    ${product.price.toFixed(2)}
+                  </span>
+
+                  <span className="product-rating">
+                    ★ {product.rating.toFixed(1)}
+                  </span>
+                </div>
+
+                <div className="product-actions">
+                  <Link
+                    to={`/product/${product.id}`}
+                    className="view-product-button"
+                  >
+                    View Product
+                  </Link>
+
+                  <button
+                    className={`add-cart-button ${
+                      addedProductId === product.id ? "added" : ""
+                    }`}
+                    onClick={() => handleAddToCart(product)}
+                  >
+                    {addedProductId === product.id
+                      ? "Added ✓"
+                      : "Add to Cart"}
+                  </button>
+                </div>
+
               </div>
-
-              <div className="product-actions">
-               <Link
-                to={`/product/${product.id}`}
-                className="view-product-button"
-              >
-                View Product
-              </Link>
-
-             <button
-              className={`add-cart-button ${
-                addedProductId === product.id ? "added" : ""
-              }`}
-              onClick={() => {
-                addToCart(product);
-                setAddedProductId(product.id);
-
-                setTimeout(() => {
-                  setAddedProductId(null);
-                }, 1500);
-              }}>
-            {addedProductId === product.id ? "Added ✓" : "Add to Cart"}
-          </button>
             </div>
-
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
     </main>
   );
