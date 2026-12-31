@@ -36,7 +36,7 @@ function Cart() {
         <div className="cart-items">
           {cartItems.map((item) => (
             <div className="cart-item" key={item.id}>
-              <img src={item.thumbnail || item.image}alt={item.title} />
+              <img src={item.image} alt={item.title} />
 
               <div className="cart-item-info">
                 <p className="product-category">{item.category}</p>
@@ -98,8 +98,8 @@ function Cart() {
           </div>
 
           <Link to="/checkout" className="checkout-button">
-  Proceed to Checkout
-</Link>
+                Proceed to Checkout
+              </Link>
 
           <Link to="/products" className="continue-shopping-link">
             Continue Shopping

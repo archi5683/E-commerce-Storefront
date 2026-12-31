@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./Products.css";
@@ -19,10 +20,12 @@ function Products() {
     setLoading(true);
     setError("");
 
-    let apiUrl = "https://dummyjson.com/products?limit=0";
+    let apiUrl = "https://fakestoreapi.com/products";
 
     if (categoryName) {
-      apiUrl = `https://dummyjson.com/products/category/${encodeURIComponent(categoryName)}`;
+      apiUrl = `https://fakestoreapi.com/products/category/${encodeURIComponent(
+        categoryName
+      )}`;
     }
 
     fetch(apiUrl)
@@ -33,7 +36,7 @@ function Products() {
         return response.json();
       })
       .then((data) => {
-        setProducts(data.products);
+        setProducts(data);
         setLoading(false);
       })
       .catch(() => {
@@ -74,19 +77,30 @@ function Products() {
   }
 
   if (loading) {
-    return <div className="products-message">Loading products...</div>;
+    return (
+      <div className="products-message">
+        Loading products...
+      </div>
+    );
   }
 
   if (error) {
-    return <div className="products-message">{error}</div>;
+    return (
+      <div className="products-message">
+        {error}
+      </div>
+    );
   }
 
   return (
     <main className="products-page container">
-
       <div className="products-heading">
-        <p className="section-tagline">THE SHOPSPHERE COLLECTION</p>
+        <p className="section-tagline">
+          THE SHOPSPHERE COLLECTION
+        </p>
+
         <h1>{pageTitle}</h1>
+
         <p>Take a look around and find something you love.</p>
       </div>
 
@@ -120,16 +134,15 @@ function Products() {
         <div className="products-grid">
           {filteredProducts.map((product) => (
             <div className="product-card" key={product.id}>
-
               <Link to={`/product/${product.id}`}>
                 <div className="product-image">
-                  <img src={product.thumbnail} alt={product.title} />
+                  <img src={product.image} alt={product.title} />
                 </div>
               </Link>
 
               <div className="product-info">
                 <p className="product-category">
-                  {product.category.replace(/-/g, " ")}
+                  {product.category}
                 </p>
 
                 <Link to={`/product/${product.id}`}>
@@ -142,7 +155,7 @@ function Products() {
                   </span>
 
                   <span className="product-rating">
-                    ★ {product.rating.toFixed(1)}
+                    ★ {product.rating.rate.toFixed(1)}
                   </span>
                 </div>
 
@@ -165,13 +178,11 @@ function Products() {
                       : "Add to Cart"}
                   </button>
                 </div>
-
               </div>
             </div>
           ))}
         </div>
       )}
-
     </main>
   );
 }

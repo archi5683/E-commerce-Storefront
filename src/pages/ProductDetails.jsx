@@ -8,7 +8,6 @@ function ProductDetails() {
   const { id } = useParams();
 
   const [product, setProduct] = useState(null);
-  const [selectedImage, setSelectedImage] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
@@ -19,7 +18,7 @@ function ProductDetails() {
     setLoading(true);
     setError("");
 
-    fetch(`https://dummyjson.com/products/${id}`)
+    fetch(`https://fakestoreapi.com/products/${id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Product not found");
@@ -28,7 +27,6 @@ function ProductDetails() {
       })
       .then((data) => {
         setProduct(data);
-        setSelectedImage(data.images?.[0] || data.thumbnail);
         setLoading(false);
       })
       .catch(() => {
@@ -64,9 +62,6 @@ function ProductDetails() {
     );
   }
 
-  const discountedPrice =
-    product.price * (1 - product.discountPercentage / 100);
-
   return (
     <main className="product-details-page container">
       <Link to="/products" className="back-link">
@@ -74,75 +69,35 @@ function ProductDetails() {
       </Link>
 
       <div className="product-details">
-
-        <div className="details-gallery">
-          <div className="details-image">
-            <img
-              src={selectedImage || product.thumbnail}
-              alt={product.title}
-            />
-          </div>
-
-          <div className="details-thumbnails">
-            {product.images?.map((image, index) => (
-              <button
-                key={index}
-                className={`thumbnail-button ${
-                  selectedImage === image ? "active" : ""
-                }`}
-                onClick={() => setSelectedImage(image)}
-              >
-                <img src={image} alt={`${product.title} ${index + 1}`} />
-              </button>
-            ))}
-          </div>
+        <div className="details-image">
+          <img src={product.image} alt={product.title} />
         </div>
 
         <div className="details-info">
           <p className="product-category">
-            {product.category.replace(/-/g, " ")}
+            {product.category}
           </p>
 
           <h1>{product.title}</h1>
 
           <div className="details-rating">
-            ★ {product.rating.toFixed(1)} ({product.reviews.length} reviews)
+            ★ {product.rating.rate.toFixed(1)}
+            ({product.rating.count} reviews)
           </div>
 
-          <div className="details-price-section">
-            <h2 className="details-price">
-              ${discountedPrice.toFixed(2)}
-            </h2>
-
-            <span className="details-original-price">
-              ${product.price.toFixed(2)}
-            </span>
-
-            <span className="details-discount">
-              {product.discountPercentage.toFixed(1)}% OFF
-            </span>
-          </div>
+          <h2 className="details-price">
+            ${product.price.toFixed(2)}
+          </h2>
 
           <p className="details-description">
             {product.description}
           </p>
 
-          <p className="details-stock">
-            {product.stock > 0
-              ? `${product.stock} items in stock`
-              : "Out of stock"}
-          </p>
-
           <button
             className={`add-cart-button ${added ? "added" : ""}`}
             onClick={handleAddToCart}
-            disabled={product.stock <= 0}
           >
-            {product.stock <= 0
-              ? "Out of Stock"
-              : added
-              ? "Added ✓"
-              : "Add to Cart"}
+            {added ? "Added ✓" : "Add to Cart"}
           </button>
 
           <p className="details-note">

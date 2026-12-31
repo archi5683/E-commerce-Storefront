@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -5,19 +6,19 @@ import "./Home.css";
 const categories = [
   {
     name: "Electronics",
-    apiCategory: "smartphones",
+    apiCategory: "electronics",
   },
   {
     name: "Jewellery",
-    apiCategory: "womens-jewellery",
+    apiCategory: "jewelery",
   },
   {
     name: "Men's Clothing",
-    apiCategory: "mens-shirts",
+    apiCategory: "men's clothing",
   },
   {
     name: "Women's Clothing",
-    apiCategory: "womens-dresses",
+    apiCategory: "women's clothing",
   },
 ];
 
@@ -25,20 +26,21 @@ function Home() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products?limit=0")
+    fetch("https://fakestoreapi.com/products")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load products");
         }
         return response.json();
       })
-      .then((data) => setProducts(data.products))
-      .catch((error) => console.log("Error loading categories:", error));
+      .then((data) => setProducts(data))
+      .catch((error) =>
+        console.log("Error loading categories:", error)
+      );
   }, []);
 
   return (
     <div className="home-page">
-
       <section className="hero-section container">
         <div className="hero-content">
           <p className="hero-tagline">Welcome to ShopSphere!</p>
@@ -61,10 +63,7 @@ function Home() {
         </div>
 
         <div className="hero-image">
-          <img
-            src="/images/hero-banner.jpg"
-            alt="Shopping collection"
-          />
+          <img src="/images/hero-banner.jpg" alt="Shopping collection" />
         </div>
       </section>
 
@@ -73,7 +72,9 @@ function Home() {
           <div>
             <p className="section-tagline">BROWSE BY CATEGORY</p>
             <h2>Explore our collections</h2>
-            <p>Find something you love in our different collections.</p>
+            <p>
+              Find something you love in our different collections.
+            </p>
           </div>
         </div>
 
@@ -85,14 +86,16 @@ function Home() {
 
             return (
               <Link
-                to={`/products/category/${encodeURIComponent(category.apiCategory)}`}
+                to={`/products/category/${encodeURIComponent(
+                  category.apiCategory
+                )}`}
                 className="category-card"
                 key={category.name}
               >
                 <div className="category-image">
                   {product && (
                     <img
-                      src={product.thumbnail}
+                      src={product.image}
                       alt={category.name}
                     />
                   )}
@@ -107,7 +110,6 @@ function Home() {
           })}
         </div>
       </section>
-
     </div>
   );
 }
