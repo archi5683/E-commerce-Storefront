@@ -169,3 +169,31 @@
     width: 100%;
   }
 }
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.add-cart-button {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.add-cart-button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+.add-cart-button.added {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}

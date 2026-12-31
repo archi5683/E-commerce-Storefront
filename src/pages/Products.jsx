@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./Products.css";
+import { useCart } from "../context/CartContext";
 
 function Products() {
   const { categoryName } = useParams();
@@ -11,6 +12,8 @@ function Products() {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("default");
   const [error, setError] = useState("");
+  const { addToCart } = useCart();
+  const [addedProductId, setAddedProductId] = useState(null);
 
   useEffect(() => {
     setLoading(true);
@@ -123,12 +126,29 @@ function Products() {
                 </span>
               </div>
 
-              <Link
+              <div className="product-actions">
+               <Link
                 to={`/product/${product.id}`}
                 className="view-product-button"
               >
                 View Product
               </Link>
+
+             <button
+              className={`add-cart-button ${
+                addedProductId === product.id ? "added" : ""
+              }`}
+              onClick={() => {
+                addToCart(product);
+                setAddedProductId(product.id);
+
+                setTimeout(() => {
+                  setAddedProductId(null);
+                }, 1500);
+              }}>
+            {addedProductId === product.id ? "Added ✓" : "Add to Cart"}
+          </button>
+            </div>
 
             </div>
           </div>
